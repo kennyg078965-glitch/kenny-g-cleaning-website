@@ -82,14 +82,14 @@
   --chart-3: oklch(0.8852 0.1533 93.36);
   --chart-4: oklch(0.7573 0.1432 158.87);
   --chart-5: oklch(0.6418 0.1385 299.39);
-  --sidebar: oklch(0.2795 0.0368 260.03);
-  --sidebar-foreground: oklch(0.8717 0.0093 258.34);
-  --sidebar-primary: oklch(0.9234 0 0);
-  --sidebar-primary-foreground: oklch(0.2077 0.0398 265.75);
-  --sidebar-accent: oklch(0.3729 0.0306 259.73);
-  --sidebar-accent-foreground: oklch(0.7118 0.0129 286.07);
-  --sidebar-border: oklch(0.4461 0.0263 256.8);
-  --sidebar-ring: oklch(0.9234 0 0);
+  --sidebar: oklch(0.23 0.045 183);
+  --sidebar-foreground: oklch(0.95 0.012 88);
+  --sidebar-primary: oklch(0.79 0.13 78);
+  --sidebar-primary-foreground: oklch(0.17 0.035 183);
+  --sidebar-accent: oklch(0.27 0.04 183);
+  --sidebar-accent-foreground: oklch(0.88 0.02 88);
+  --sidebar-border: oklch(0.38 0.045 183);
+  --sidebar-ring: oklch(0.79 0.13 78);
 }
 
 /* ── Token → utility mapping (Tailwind v4). Same file as the values above. ── */
@@ -166,5 +166,16 @@
   @keyframes fade-in {
     from { opacity: 0; transform: translateY(10px); }
     to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
