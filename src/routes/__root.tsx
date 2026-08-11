@@ -51,14 +51,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
-      { title: 'Blink App' },
-      { name: 'description', content: 'An app built with Blink.' },
-      { name: 'theme-color', content: '#0a0a0a' },
+      { title: 'Kenny G Aroma Satisfaction & Shine | Cleaning Services Madison WI' },
+      { name: 'description', content: 'Professional house cleaning, commercial cleaning, deep cleaning, carpet care, and property maintenance in Madison, Fitchburg, and surrounding Wisconsin communities.' },
+      { name: 'theme-color', content: '#123b36' },
       { property: 'og:type', content: 'website' },
-      { property: 'og:title', content: 'Blink App' },
-      { property: 'og:description', content: 'An app built with Blink.' },
-      // Shared-shell SEO defaults — set these to the real brand/locale per app.
-      { property: 'og:site_name', content: 'Blink App' },
+      { property: 'og:title', content: 'Kenny G Aroma Satisfaction & Shine | Cleaning Services Madison WI' },
+      { property: 'og:description', content: 'Professional residential and commercial cleaning services for homes, businesses, facilities, and communities in Madison and Fitchburg.' },
+      { property: 'og:site_name', content: 'Kenny G Aroma Satisfaction & Shine' },
       { property: 'og:locale', content: 'en_US' },
       { name: 'twitter:card', content: 'summary_large_image' },
     ],
@@ -90,8 +89,19 @@ function RootDocument({ children }: { children: ReactNode }) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@graph': [
-                { '@type': 'WebSite', name: 'Blink App', url: '/' },
-                { '@type': 'Organization', name: 'Blink App', url: '/', sameAs: [] },
+                {
+                  '@type': 'WebSite',
+                  name: 'Kenny G Aroma Satisfaction & Shine',
+                  url: 'https://kennyg-cleaning-site-jik3eeh2.blinkpowered.com/',
+                },
+                {
+                  '@type': 'Organization',
+                  name: 'Kenny G Aroma Satisfaction & Shine',
+                  url: 'https://kennyg-cleaning-site-jik3eeh2.blinkpowered.com/',
+                  founder: { '@type': 'Person', name: 'Kenny González' },
+                  areaServed: ['Madison, Wisconsin', 'Fitchburg, Wisconsin'],
+                  sameAs: [],
+                },
               ],
             }),
           }}

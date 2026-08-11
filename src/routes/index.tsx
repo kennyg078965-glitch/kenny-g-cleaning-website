@@ -11,10 +11,10 @@ const navItems = [['Home', 'top'], ['Services', 'services'], ['Residential', 're
 const values = ['Integrity', 'Professionalism', 'Excellence', 'Respect', 'Reliability', 'Customer Satisfaction', 'Innovation', 'Environmental Responsibility', 'Continuous Improvement', 'Community Impact']
 
 const services: Array<{ icon: ComponentType<{ className?: string }>; title: string; description: string; audience: string }> = [
-  { icon: House, title: 'Residential Cleaning', description: 'Consistent house cleaning for healthier, more comfortable homes in Madison and Fitchburg.', audience: 'Homes · apartments · vacation rentals' },
-  { icon: Building2, title: 'Commercial Cleaning', description: 'Dependable cleaning plans that help your business look professional and stay welcoming.', audience: 'Offices · retail · restaurants' },
-  { icon: Sparkles, title: 'Deep Cleaning', description: 'A complete refresh for kitchens, bathrooms, baseboards, doors, cabinets, and high-touch areas.', audience: 'Homes · offices · special occasions' },
-  { icon: Waves, title: 'Carpet Cleaning', description: 'Deep extraction, stain treatment, odor elimination, and high-traffic restoration for carpets.', audience: 'Residential · commercial · pet-friendly' },
+  { icon: House, title: 'Residential Cleaning', description: 'Professional house cleaning in Madison WI and Fitchburg for healthier, more comfortable homes.', audience: 'Homes · apartments · vacation rentals' },
+  { icon: Building2, title: 'Commercial Cleaning', description: 'Dependable commercial cleaning in Madison WI that helps your business look professional and stay welcoming.', audience: 'Offices · retail · restaurants' },
+  { icon: Sparkles, title: 'Deep Cleaning', description: 'Deep cleaning Madison WI homes and offices with detailed care for kitchens, bathrooms, baseboards, doors, and cabinets.', audience: 'Homes · offices · special occasions' },
+  { icon: Waves, title: 'Carpet Cleaning', description: 'Carpet cleaning Madison WI homes and businesses with deep extraction, stain treatment, odor elimination, and restoration.', audience: 'Residential · commercial · pet-friendly' },
   { icon: KeyRound, title: 'Move-In / Move-Out', description: 'Detailed turnover cleaning that helps landlords, tenants, and real estate professionals prepare properties.', audience: 'Landlords · tenants · agents' },
   { icon: HardHat, title: 'Post-Construction Cleaning', description: 'Remove dust, debris, residue, paint particles, and final-detail buildup before a space opens.', audience: 'Builders · remodelers · owners' },
   { icon: HeartPulse, title: 'Healthcare & Senior Living', description: 'Professional cleaning for assisted living, nursing, rehabilitation, and healthcare environments.', audience: 'Safety-focused sanitation standards' },
@@ -26,7 +26,13 @@ export const Route = createFileRoute('/')({
     meta: [
       { title: 'Kenny G Aroma Satisfaction & Shine | Cleaning Services Madison WI' },
       { name: 'description', content: 'Professional house cleaning, commercial cleaning, deep cleaning, carpet care, and property maintenance in Madison, Fitchburg, and surrounding Wisconsin communities.' },
+      { property: 'og:title', content: 'Kenny G Aroma Satisfaction & Shine | Cleaning Services Madison WI' },
+      { property: 'og:description', content: 'Professional residential and commercial cleaning services for homes, businesses, facilities, and communities in Madison and Fitchburg.' },
+      { property: 'og:site_name', content: 'Kenny G Aroma Satisfaction & Shine' },
+      { name: 'twitter:title', content: 'Kenny G Aroma Satisfaction & Shine | Cleaning Services Madison WI' },
+      { name: 'twitter:description', content: 'Professional residential and commercial cleaning services in Madison, Fitchburg, and surrounding communities.' },
     ],
+    links: [{ rel: 'canonical', href: 'https://kennyg-cleaning-site-jik3eeh2.blinkpowered.com/' }],
   }),
   component: CleaningHome,
 })
