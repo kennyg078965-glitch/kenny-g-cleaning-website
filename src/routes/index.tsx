@@ -3,23 +3,35 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, BadgeCheck, Building2, CalendarDays, CheckCircle2, ChevronDown, Clock3, HardHat, HeartPulse, House, KeyRound, Leaf, Mail, MapPin, Menu, MessageSquareText, Paintbrush, Phone, Send, ShieldCheck, Sparkles, Star, Waves, X } from 'lucide-react'
 import type { ComponentType } from 'react'
 
-const heroImage = 'https://images.unsplash.com/photo-1758523670739-0d26a3ee976d?auto=format&fit=crop&w=1800&q=85'
-const cleaningImage = 'https://images.unsplash.com/photo-1758272421751-963195322eaa?auto=format&fit=crop&w=1200&q=85'
-const detailImage = 'https://images.unsplash.com/photo-1758273705723-26ef454252ce?auto=format&fit=crop&w=1200&q=85'
-const commercialImage = 'https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?auto=format&fit=crop&w=1200&q=85'
-const carpetImage = 'https://images.unsplash.com/photo-1758272422189-b10f36fd4ddd?auto=format&fit=crop&w=1200&q=85'
-const galleryImage = 'https://images.unsplash.com/photo-1758272421995-e993f97fae22?auto=format&fit=crop&w=1200&q=85'
+const heroImage = '/images/projects/img-2716.jpg'
+const cleaningImage = '/images/projects/img-2722.jpg'
 
-const optimizeImage = (url: string, width: number) => `${url.split('?')[0]}?auto=format&fit=crop&w=${width}&q=82`
-
-const galleryCategories = ['All', 'Residential Cleaning', 'Commercial Cleaning', 'Deep Cleaning', 'Carpet Cleaning', 'Before & After'] as const
-const galleryItems = [
-  { category: 'Residential Cleaning', title: 'Residential care', caption: 'Thoughtful cleaning for comfortable, healthy homes.', image: cleaningImage, alt: 'Professional cleaning in a bright residential interior' },
-  { category: 'Commercial Cleaning', title: 'Commercial standards', caption: 'A polished presentation for teams, customers, and guests.', image: commercialImage, alt: 'Professional cleaner mopping a bright interior' },
-  { category: 'Deep Cleaning', title: 'Detail work', caption: 'The extra attention that makes a space feel renewed.', image: detailImage, alt: 'Professional cleaner dusting a wooden surface' },
-  { category: 'Carpet Cleaning', title: 'Carpet care', caption: 'Deep care for high-traffic areas and everyday living.', image: carpetImage, alt: 'Professional cleaner mopping a clean home floor' },
-  { category: 'Before & After', title: 'A visible difference', caption: 'Replace these project-ready slots with your own before and after photos.', image: galleryImage, alt: 'Cleaning detail photo ready for a before and after project' },
+const beforeAfterPairs = [
+  {
+    title: 'Commercial oven exterior',
+    caption: 'A grease-heavy oven front restored to a clean, polished finish.',
+    before: { image: '/images/projects/img-2694.jpg', alt: 'Commercial oven exterior before professional cleaning' },
+    after: { image: '/images/projects/img-2719.jpg', alt: 'Commercial oven exterior after professional cleaning' },
+  },
+  {
+    title: 'Oven door and frame',
+    caption: 'Detailed degreasing brings clarity and shine back to high-use equipment.',
+    before: { image: '/images/projects/img-2698.jpg', alt: 'Commercial oven door before professional cleaning' },
+    after: { image: '/images/projects/img-2714.jpg', alt: 'Commercial oven door after professional cleaning' },
+  },
+  {
+    title: 'Oven interior and racks',
+    caption: 'Built-up residue removed from the inside of a busy commercial oven.',
+    before: { image: '/images/projects/img-2697.jpg', alt: 'Commercial oven interior before professional cleaning' },
+    after: { image: '/images/projects/img-2715.jpg', alt: 'Commercial oven interior after professional cleaning' },
+  },
 ] as const
+
+const supportingProjectPhotos = [
+  { image: '/images/projects/img-2716.jpg', alt: 'Clean commercial kitchen aisle after professional cleaning' },
+  { image: '/images/projects/img-2722.jpg', alt: 'Clean commercial kitchen workspace after professional cleaning' },
+  { image: '/images/projects/img-2723.jpg', alt: 'Clean commercial kitchen preparation area after professional cleaning' },
+]
 
 const navItems = [['Home', 'top'], ['Services', 'services'], ['Residential', 'residential'], ['Commercial', 'commercial'], ['About', 'about'], ['Membership', 'membership'], ['Service Area', 'service-area'], ['Contact', 'contact']] as const
 const values = ['Integrity', 'Professionalism', 'Excellence', 'Respect', 'Reliability', 'Customer Satisfaction', 'Innovation', 'Environmental Responsibility', 'Continuous Improvement', 'Community Impact']
@@ -59,7 +71,6 @@ function CleaningHome() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const [galleryCategory, setGalleryCategory] = useState<(typeof galleryCategories)[number]>('All')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -79,8 +90,6 @@ function CleaningHome() {
     window.location.href = `mailto:kennyg078965@gmail.com?subject=${encodeURIComponent('New free quote request')}&body=${encodeURIComponent(lines.join('\n'))}`
     setSubmitted(true)
   }
-
-  const filteredGallery = galleryCategory === 'All' ? galleryItems : galleryItems.filter((item) => item.category === galleryCategory)
 
   return (
     <main className="overflow-hidden bg-background pb-16 text-foreground sm:pb-0">
@@ -116,7 +125,7 @@ function CleaningHome() {
 
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-12 lg:py-32"><div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr]"><div><p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-primary">The values behind the shine</p><h2 className="font-serif text-4xl leading-tight sm:text-6xl">Our core<br /><em className="text-primary">values.</em></h2><p className="mt-7 max-w-md leading-7 text-muted-foreground">Our commitment is simple: deliver every service with honesty, consistency, professionalism, and exceptional results. As Kenny G grows, we will continue creating opportunities for employees and supporting the communities we serve.</p></div><div className="grid grid-cols-2 border-t border-border sm:grid-cols-3">{values.map((value, index) => <div key={value} className="border-b border-border py-5"><span className="font-mono text-[10px] text-accent">0{index + 1}</span><p className="mt-2 text-sm font-medium">{value}</p></div>)}</div></div></section>
 
-      <section id="gallery" className="scroll-mt-20 bg-secondary/50 px-5 py-24 sm:px-8 lg:px-12 lg:py-32"><div className="mx-auto max-w-7xl"><div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"><div><p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-primary">Our work in focus</p><h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-6xl">The Kenny G<br /><em className="text-primary">difference.</em></h2></div><p className="max-w-md text-base leading-7 text-muted-foreground">Explore our residential, commercial, deep cleaning, carpet care, and project-ready before & after gallery.</p></div><div className="mt-10 flex gap-2 overflow-x-auto pb-2">{galleryCategories.map((category) => <button key={category} type="button" onClick={() => setGalleryCategory(category)} className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-semibold transition-colors ${galleryCategory === category ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-background text-muted-foreground hover:border-primary hover:text-primary'}`}>{category}</button>)}</div><div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{filteredGallery.map((item, index) => <figure key={item.title} className={`group relative overflow-hidden rounded-[1.5rem] border border-border bg-primary shadow-sm ${index === 0 ? 'lg:col-span-2' : ''}`}><img src={optimizeImage(item.image, index === 0 ? 1400 : 900)} alt={item.alt} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" className={`w-full object-cover transition duration-700 group-hover:scale-105 ${index === 0 ? 'aspect-[16/9]' : 'aspect-[4/3]'}`} /><figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-primary via-primary/80 to-transparent p-5 pt-20 text-primary-foreground"><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">{item.category}</p><h3 className="mt-1 font-serif text-2xl">{item.title}</h3><p className="mt-1 text-sm text-primary-foreground/75">{item.caption}</p></figcaption></figure>)}</div><div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-border bg-background p-5 sm:flex-row sm:items-center sm:p-6"><div><p className="font-semibold">Have a space that needs attention?</p><p className="mt-1 text-sm text-muted-foreground">Tell us about your project and we’ll help you plan the next step.</p></div><button onClick={() => goTo('quote')} className="shrink-0 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Request a quote <ArrowRight className="ml-2 inline h-4 w-4" /></button></div></div></section>
+      <section id="gallery" className="scroll-mt-20 bg-secondary/50 px-5 py-24 sm:px-8 lg:px-12 lg:py-32"><div className="mx-auto max-w-7xl"><div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"><div><p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-primary">Our work in focus</p><h2 className="font-serif text-4xl leading-tight tracking-tight sm:text-6xl">Before & After<br /><em className="text-primary">— Real Results</em></h2></div><p className="max-w-md text-base leading-7 text-muted-foreground">See the difference Kenny G brings to hardworking commercial kitchens. Every photo below is from a real cleaning project.</p></div><div className="mt-10 grid gap-8 lg:grid-cols-3">{beforeAfterPairs.map((pair) => <article key={pair.title} className="overflow-hidden rounded-[1.5rem] border border-border bg-background shadow-sm"><div className="grid grid-cols-2"><div className="relative"><img src={pair.before.image} alt={pair.before.alt} loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" /><span className="absolute left-3 top-3 rounded-full bg-primary px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-primary-foreground shadow-sm">BEFORE</span></div><div className="relative border-l border-background"><img src={pair.after.image} alt={pair.after.alt} loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" /><span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.16em] text-accent-foreground shadow-sm">AFTER</span></div></div><div className="p-5"><h3 className="font-serif text-2xl">{pair.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{pair.caption}</p></div></article>)}</div><div className="mt-10"><p className="font-mono text-[10px] uppercase tracking-[0.16em] text-primary">More project results</p><div className="mt-4 grid gap-4 sm:grid-cols-3">{supportingProjectPhotos.map((photo) => <img key={photo.image} src={photo.image} alt={photo.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-2xl border border-border object-cover shadow-sm" />)}</div></div><div className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-border bg-background p-5 sm:flex-row sm:items-center sm:p-6"><div><p className="font-semibold">Have a space that needs attention?</p><p className="mt-1 text-sm text-muted-foreground">Tell us about your project and we’ll help you plan the next step.</p></div><button onClick={() => goTo('quote')} className="shrink-0 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">Request a quote <ArrowRight className="ml-2 inline h-4 w-4" /></button></div></div></section>
 
       <section className="bg-primary px-5 py-24 text-primary-foreground sm:px-8 lg:px-12 lg:py-32"><div className="mx-auto max-w-7xl"><div className="text-center"><p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-accent">Client experience</p><h2 className="font-serif text-4xl sm:text-6xl">What our customers will say.</h2><p className="mx-auto mt-5 max-w-xl text-sm leading-6 text-primary-foreground/70">Real reviews will be featured here as Kenny G Aroma Satisfaction & Shine builds its customer community.</p></div><div className="mt-12 grid gap-4 md:grid-cols-3">{['Your first customer review will appear here.', 'Your next customer review will appear here.', 'Your business review will appear here.'].map((placeholder) => <article key={placeholder} className="rounded-[1.5rem] border border-primary-foreground/20 bg-primary-foreground/5 p-6"><Stars /><p className="mt-5 font-serif text-xl italic text-primary-foreground/80">“{placeholder}”</p><p className="mt-8 font-mono text-[10px] uppercase tracking-[0.16em] text-primary-foreground/50">Real review placeholder</p></article>)}</div></div></section>
 
