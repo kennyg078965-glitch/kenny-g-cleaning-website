@@ -252,10 +252,18 @@ function CleaningHome() {
   ] },
   { en: 'Bathroom cleaning', es: 'Limpieza de baño', photos: [
     { src: '/images/projects/work-5.png', en: 'Bathtub cleaning before and after', es: 'Limpieza de bañera antes y después' },
+    { src: '/images/projects/work-bathroom-deep.png', en: 'Deep bathroom cleaning before and after', es: 'Limpieza profunda de baño antes y después' },
+    { src: '/images/projects/work-new-6.jpeg', en: 'Bathroom floor before cleaning', es: 'Piso de baño antes de la limpieza' },
   ] },
   { en: 'Whole-home and bedroom cleaning', es: 'Limpieza de hogar y habitación', photos: [
     { src: '/images/projects/work-6.png', en: 'Bedroom cleanout and deep cleaning before and after', es: 'Despeje y limpieza profunda de habitación antes y después' },
     { src: '/images/projects/work-7.png', en: 'Whole-home kitchen cleanout and deep cleaning before and after', es: 'Despeje y limpieza profunda de cocina antes y después' },
+  ] },
+  { en: 'Warehouse cleanout', es: 'Limpieza de almacén', photos: [
+    { src: '/images/projects/work-warehouse-1.jpeg', en: 'Warehouse cleanout before and after', es: 'Limpieza de almacén antes y después' },
+    { src: '/images/projects/work-warehouse-2.jpeg', en: 'Warehouse transformation before and after', es: 'Transformación de almacén antes y después' },
+    { src: '/images/projects/work-new-4.png', en: 'Warehouse before cleanout', es: 'Almacén antes de la limpieza' },
+    { src: '/images/projects/work-new-5.png', en: 'Warehouse after cleanout', es: 'Almacén después de la limpieza' },
   ] },
   { en: 'Painting and property care', es: 'Pintura y cuidado de propiedades', photos: [
     { src: '/images/projects/work-painting.png', en: 'Room painting before and after', es: 'Trabajo de pintura de habitación antes y después' },
